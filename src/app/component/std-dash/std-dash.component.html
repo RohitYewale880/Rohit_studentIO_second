@@ -1,0 +1,18 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <app-std-form
+            (emitnewobj)="Addstd($event)"
+            [geteditobj]="editstdobj"
+            (emitupatedobj)="updatestd($event)"
+            ></app-std-form>
+        </div>
+        <div class="col-md-8">
+            <app-std-table
+            [stddata]="stdarr"
+            (emitremoveid)="onremove($event)"
+            (emiteditstd)="Geteditstd($event)"
+            ></app-std-table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+<mat-card>
+    <h1>{{isineditmode ? 'Update Student' : 'Add Student'}}</h1>
+    <form #stdform="ngForm" (ngSubmit)="Addstd()">
+        <div class="form-group">
+            <label for="fname" class="text-primary">Firsr Name*</label>
+            <input type="text" ngModel name="fname" #fname="ngModel" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="lname" class="text-primary">Last Name*</label>
+            <input type="text" ngModel name="lname" #lname="ngModel" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="email" class="text-primary">Email*</label>
+            <input type="text" ngModel name="email" #email="ngModel" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="contact" class="text-primary">Contact*</label>
+            <input type="text" ngModel name="contact" #contact="ngModel" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="isActive" class="text-primary">Is Active*</label>
+            <select type="text" ngModel name="isActive" #isActive="ngModel" class="form-control" required>
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+            </select>
+        </div>
+
+        <button
+        *ngIf="!isineditmode"
+        mat-raised-button color="primary" class="w-100">Add Student</button>
+        <button
+        (click)="updatestd()"
+        *ngIf="isineditmode"
+        type="button" mat-raised-button color="primary" class="w-100">Update Student</button>
+    </form>
+</mat-card>
